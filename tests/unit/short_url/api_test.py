@@ -116,14 +116,15 @@ class ShortUrlApiTest(SmsApiTestCase):
     def test_update_short_url(self):
         id = '1'
 
-        args = {'id': id, 'url': 'some url', 'name': 'name'}
+        changes = {'url': 'https://example.com/new', 'name': 'name', 'description': 'new description'}
 
-        r = self.client.shorturl.update_short_url(**args)
+        r = self.client.shorturl.update_short_url(id=id, **changes)
 
         expected_result = create_short_url_link()
 
         self.assertEqual(expected_result, r)
         self.assertEqual('PUT', self.request_fake.http_method)
+        self.assertEqual(changes, self.request_fake.payload)
         self.assertTrue(self.request_fake.url.endswith('short_url/links/%s' % id))
 
     def test_remove_short_url(self):
