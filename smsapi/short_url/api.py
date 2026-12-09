@@ -88,7 +88,7 @@ class ShortUrl(Api):
         path='short_url/links/{id}',
         mapping=ShortUrlModel,
         exception_class=EndpointException,
-        accept_parameters=['id']
+        accept_parameters=['id', 'url', 'name', 'description']
     )
 
     remove_short_url = bind_api_endpoint(
